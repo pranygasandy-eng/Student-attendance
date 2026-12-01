@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple student attendance management mini-project">
+  <title>Student Attendance Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">SA</span><div><h1>Student Attendance</h1><p>Management Dashboard</p></div></div>
+    <span class="top-note">Mini Project · HTML / CSS / JavaScript</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">ATTENDANCE OVERVIEW</p><h2>Manage your classroom, simply.</h2>
+      <p class="muted">Add students, record daily attendance and review attendance performance.</p></div>
+      <div class="today-box"><span>Selected date</span><input type="date" id="attendanceDate"></div>
+    </section>
+
+    <section class="stats" aria-label="Attendance summary">
+      <article class="stat-card"><span class="stat-label">Total students</span><strong id="totalStudents">0</strong><span class="stat-icon">♙</span></article>
+      <article class="stat-card"><span class="stat-label">Present today</span><strong id="presentToday">0</strong><span class="stat-icon green">✓</span></article>
+      <article class="stat-card"><span class="stat-label">Absent today</span><strong id="absentToday">0</strong><span class="stat-icon red">×</span></article>
+      <article class="stat-card"><span class="stat-label">Class attendance</span><strong id="classPercentage">0%</strong><span class="stat-icon blue">%</span></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">STUDENT DIRECTORY</p><h3>Add a student</h3></div></div>
+      <form id="studentForm" class="student-form">
+        <label>Roll number<input id="rollNumber" type="text" placeholder="e.g. 101" required maxlength="20"></label>
+        <label>Student name<input id="studentName" type="text" placeholder="e.g. Ananya Kumar" required maxlength="60"></label>
+        <label>Class / Section<input id="studentClass" type="text" placeholder="e.g. II-A" required maxlength="30"></label>
+        <button class="btn primary" type="submit">＋ Add student</button>
+      </form>
+      <p id="studentMessage" class="message" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">DAILY REGISTER</p><h3>Mark attendance</h3></div><span class="hint">Choose Present or Absent for each student</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Roll no.</th><th>Student</th><th>Class</th><th>Attendance status</th></tr></thead>
+      <tbody id="attendanceBody"><tr><td colspan="4" class="empty">No students added yet.</td></tr></tbody></table></div>
+      <div class="actions"><button id="saveAttendance" class="btn primary">Save attendance</button><span id="attendanceMessage" class="message" role="status"></span></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">ATTENDANCE HISTORY</p><h3>Student records</h3></div><input id="searchStudent" class="search" type="search" placeholder="Search by name or roll no."></div>
+      <div class="table-wrap"><table><thead><tr><th>Roll no.</th><th>Student</th><th>Class</th><th>Present</th><th>Absent</th><th>Attendance %</th><th>Action</th></tr></thead>
+      <tbody id="recordsBody"><tr><td colspan="7" class="empty">Attendance records will appear here.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel report-panel">
+      <div class="section-heading"><div><p class="eyebrow">SUMMARY & EXPORT</p><h3>Attendance report</h3><p class="muted small">Attendance percentage = Present days ÷ (Present + Absent days) × 100.</p></div>
+        <div class="report-actions"><button id="downloadCsv" class="btn secondary">↓ Download CSV</button><button id="printReport" class="btn secondary">Print report</button></div>
+      </div>
+      <div id="reportSummary" class="report-summary">Add students and save attendance to generate a report.</div>
+      <p class="footnote">Students below 75% attendance are flagged for attention.</p>
+    </section>
+    <footer>Student Attendance Manager <span>·</span> Data is saved in this browser using localStorage.</footer>
+  </main>
+  <script src="attendance.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
